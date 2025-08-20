@@ -12,7 +12,7 @@ app = FastAPI(title="Smart Home Hub API")
 class DeviceBase(BaseModel):
     # Basmodell för en enhet
     name: str = Field(..., example="Living Room Lamp")
-    type: str = Field(..., pattern="^(light|thermostat|smart_plug)$", example="light")
+    type: str = Field(..., pattern="^(light)", example="light")
     location: str = Field(..., example="Kitchen")
     is_on: bool = Field(default=False, example=True)   # Basmodell för en enhet. Har namn, typ (ljus, termostat eller smart plug), plats, 
     value: Optional[float] = Field(None, example=75.0) # om den är på/av och ett valfritt värde som t.ex. ljusstyrka eller temperatur.
@@ -27,7 +27,7 @@ class Device(DeviceBase):
 class DeviceUpdate(BaseModel):
     """Modell för PATCH: alla fält är valfria"""
     name: Optional[str] = None
-    type: Optional[str] = Field(None, pattern="^(light|thermostat|smart_plug)$")
+    type: Optional[str] = Field(None, pattern="^(light)")
     location: Optional[str] = None
     is_on: Optional[bool] = None
     value: Optional[float] = None    # Modell för uppdatering där alla fält är valfria, används för delvis ändring (PATCH).
